@@ -3,7 +3,6 @@ import cookieParser from 'cookie-parser'
 import helmet from 'helmet'
 import morgan from 'morgan'
 import cors from 'cors'
-
 import connectDB from './util/db.js'
 import AppError from './util/appError.js'
 import globalErrorHandler from './controllers/errorController.js'
@@ -12,7 +11,7 @@ import menuRoutes from './routes/menuRoutes.js'
 import reservationRoutes from './routes/reservationsRoutes.js'
 import usersRoute from './routes/userRoutes.js'
 import { appLimiter } from './util/rateLimiters.js'
-
+import demoRoutes from './routes/demoRoutes.js'
 
 const app = express()
 app.set('trust proxy', 1)
@@ -50,7 +49,7 @@ app.use('/', homeRoute)
 app.use('/api/v1/menu', menuRoutes)
 app.use('/api/v1/reservations', reservationRoutes)
 app.use('/api/v1/users', usersRoute)
-
+app.use('/api/v1/demo', demoRoutes)
 
 // 4) Rutas inexistentes y manejo de errores
 app.use((req, res, next) => next(new AppError(`Can't find ${req.originalUrl} on this server`, 404)))
