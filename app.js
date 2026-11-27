@@ -3,7 +3,6 @@ import cookieParser from 'cookie-parser'
 import helmet from 'helmet'
 import morgan from 'morgan'
 import cors from 'cors'
-import rateLimit from 'express-rate-limit'
 
 import connectDB from './util/db.js'
 import AppError from './util/appError.js'
@@ -12,10 +11,10 @@ import homeRoute from './routes/home.js'
 import menuRoutes from './routes/menuRoutes.js'
 import reservationRoutes from './routes/reservationsRoutes.js'
 import usersRoute from './routes/userRoutes.js'
+import { appLimiter } from './util/rateLimiters.js'
 
 
 const app = express()
-
 app.set('trust proxy', 1)
 
 // 1) Seguridad y utilidades globales
@@ -29,12 +28,7 @@ if (process.env.NODE_ENV === 'development') {
   app.use(morgan('dev'))
 }
 
-const limiter = rateLimit({
-  limit: 100,
-  windowMs: 15 * 60 * 1000,
-  message: { status: 'fail', message: 'Too many requests from this IP, please try again in 15 minutes' }
-})
-app.use('/api', limiter)
+app.use('/api', appLimiter)
 
 app.use(express.json({ limit: '10kb' }))
 app.use(express.urlencoded({ extended: true, limit: '10kb' }))
