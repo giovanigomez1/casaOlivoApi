@@ -10,7 +10,7 @@ router.post('/login', loginLimiter, authController.login)
 
 router.use(authController.protect)
 
-router.patch('/updateMyPassword', authController.updatePassword)
+router.patch('/updateMyPassword', authController.blockDemo, authController.updatePassword)
 router.get('/me', userController.getMe)
 
 router.use(authController.restrictTo('admin'))

@@ -24,7 +24,7 @@ router.route('/:id')
   .get(reservationsController.getReservation)
 
 
-router.use(authController.restrictTo('admin'))
+router.use(authController.restrictTo('admin', 'demo'))
 router.route('/:id')
   .patch(reservationsController.validateReservationUpdate, reservationsController.updateReservation)
 

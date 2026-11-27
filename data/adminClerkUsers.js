@@ -19,6 +19,15 @@ export default [
     password: process.env.CLERK_PASSWORD,
     passwordConfirm: process.env.CLERK_PASSWORD,
     role: "clerk"
+  },
+  {
+    firstName: "Cuenta",
+    lastName: "Demo",
+    nickName: "demo",
+    email: "demo@casaolivo.dev",
+    password: process.env.DEMO_PASSWORD,
+    passwordConfirm: process.env.DEMO_PASSWORD,
+    role: "demo"
   }
 ]
 

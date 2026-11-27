@@ -118,6 +118,12 @@ export const restrictTo = (...roles) => {
   }
 }
 
+export const blockDemo = (req, res, next) => {
+  if (req.user?.role === 'demo') {
+    return next(new AppError('La cuenta demo no puede cambiar la contraseña.', 403))
+  }
+  next()
+}
 
 
 export const updatePassword = catchAsync(async (req, res, next) => {
